@@ -146,6 +146,39 @@ var odojs = require('odojs');
 var component = odojs.component;
 var hook = odojs.hook;
 var dom = odojs.dom;
+var velocity = require('velocity-animate');
+
+var _reveal = function(el, cb, p) {
+  el.style.display = 'none';
+  return velocity({ e: el, p: p, o: {
+    display: 'auto',
+    duration: 300,
+    complete: cb
+  }});
+};
+
+var _depart = function(el, cb, p) {
+  return velocity({ e: el, p: p, o: {
+    visibility: 'hidden',
+    duration: 300,
+    complete: cb
+  }});
+};
+
+var animation = {
+  slideInRight: function(el, cb) {
+    return _reveal(el, cb, { translateX: ['0px', '2000px'] });
+  },
+  slideInLeft: function(el, cb) {
+    return _reveal(el, cb, { translateX: ['0px', '-2000px'] });
+  },
+  slideOutLeft: function(el, cb) {
+    return _depart(el, cb, { translateX: ['-2000px', '0px'] });
+  },
+  slideOutRight: function(el, cb) {
+    return _depart(el, cb, { translateX: ['2000px', '0px'] });
+  }
+};
 
 var Pane1 = component({ render: function(state) {
   return dom('p', ['PANE ONE ' + state.name]);
