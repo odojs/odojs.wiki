@@ -1,5 +1,5 @@
 - [Hello world](#hello-world)
-- [Edit button for text](#edit-button)
+- [Edit button](#edit-button)
 - [Leaflet Widget](#leaflet-widget)
 - [Animated wizard](#animated-wizard)
 
@@ -22,7 +22,7 @@ setTimeout(function () {
 }, 2000)
 ```
 
-# Edit button for text
+# Edit button
 
 ```js
 var odojs = require('odojs');
