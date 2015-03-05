@@ -1,3 +1,8 @@
+- [Hello world](#hello-world)
+- [Edit button for text](#edit-button)
+- [Leaflet Widget](#leaflet-widget)
+- [Animated wizard](#animated-wizard)
+
 # Hello world
 ```js
 var odojs = require('odojs');
@@ -140,7 +145,7 @@ var App = component({
 var scene = App.mount(document.body, { lat: 51, lng: 0, zoom: 8 });
 ```
 
-# Sliding multi step wizard
+# Animated wizard
 ```js
 var odojs = require('odojs');
 var component = odojs.component;
