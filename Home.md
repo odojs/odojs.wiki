@@ -1,6 +1,10 @@
 # API
 
-Portions of odojs are available off the root require.
+Odojs is uni-directional which means any state changes need to be passed to a scene object. [Components](component) are expected to be purely functional, have no side effects and save no state. For this reason it's highly suggested to use another pattern or library for data changes. Using [odo-hub](https://github.com/odojs/odo-hub) for publish subscribe and [injectinto](https://github.com/odojs/injectinto) for dependency injection are good building blocks.
+
+[Widgets](widget) and [Hooks](hook) are exceptions to the uni-directional data flow. [Widgets](widget) are good for mounting existing javascript projects into Odojs scenes. [Hooks](hook) are good for animating state changes.
+
+Features of odojs are available off the root require.
 ```js
 var odojs = require('odojs');
 var component = odojs.component;
