@@ -139,3 +139,69 @@ var App = component({
 
 var scene = App.mount(document.body, { lat: 51, lng: 0, zoom: 8 });
 ```
+
+# Sliding multi step wizard
+```js
+var odojs = require('odojs');
+var component = odojs.component;
+var hook = odojs.hook;
+var dom = odojs.dom;
+
+var Pane1 = component({ render: function(state) {
+  return dom('p', ['PANE ONE ' + state.name]);
+}});
+
+var Pane2 = component({ render: function(state) {
+  return dom('p', ['PANE TWO ' + state.name]);
+}});
+
+var Wizard = hook({
+  enter: function(item, state, options) {
+    // default behaviour
+    item.mount();
+  },
+  transition: function(item1, item2, state, options) {
+    if (options === 'forward') {
+      animation.slideOutLeft(item1.target, function() {
+        item1.unmount();
+        animation.slideInRight(item2.target);
+        item2.mount();
+      });
+    } else if (options === 'back') {
+      animation.slideOutRight(item1.target, function() {
+        item1.unmount();
+        animation.slideInLeft(item2.target);
+        item2.mount();
+      });
+    } else {
+      // default behaviour
+      item1.unmount();
+      item2.mount();
+    }
+  },
+  exit: function(item, state, options) {
+    // default behaviour
+    item.unmount();
+  }
+});
+
+var App = component({
+  render: function(state) {
+    return dom('div.wrapper.grid', [
+      Wizard(state.component, state.state, 'forward')
+    ]);
+  }
+});
+
+var scene = App.mount(document.body, {
+  component: Pane1,
+  state: { name: 'Tim' }
+});
+
+setTimeout((function() {
+  scene.update({
+    component: Pane2,
+    state: { name: 'Bob' }
+  });
+}), 3000);
+```
