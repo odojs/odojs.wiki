@@ -6,3 +6,4 @@
 - [SVG](svg)
 - [Partial](partial)
 - [Compose](compose)
+- [Examples](examples)
