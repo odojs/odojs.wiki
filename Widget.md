@@ -4,7 +4,7 @@ Widgets are perfect for integrating existing Javascript libraries into an odojs 
 
 Create a widget by passing a specification to the widget method. A `render` method that returns a browser dom element, or virtual dom elements is required, all other methods are options.
 ```js
-Leaflet = widget({
+var Leaflet = widget({
   render: function() {
     return dom('div#map');
   },
