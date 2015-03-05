@@ -1,6 +1,28 @@
+# Hello world
+```js
+var odojs = require('odojs');
+var component = odojs.component;
+var dom = odojs.dom;
+
+var App = component({
+  render: function(state) {
+    return dom('span', ['Hello ' + state]);
+  }
+});
+
+var scene = App.mount(document.body, 'World!');
+
+setTimeout(function () {
+  scene.update('New Zealand!');
+}, 2000)
+```
+
 # Edit button for text
 
 ```js
+var odojs = require('odojs');
+var component = odojs.component;
+var dom = odojs.dom;
 var hub = require('odo-hub');
 
 var Action = component({ render: function(state) {
