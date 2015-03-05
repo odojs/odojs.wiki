@@ -36,4 +36,4 @@ setTimeout(function () {
 
 # Virtual Dom
 
-Odojs uses the excellent [virtual-dom](https://github.com/Matt-Esch/virtual-dom) library. Documentation for some parts of virtual-dom is not available, with this library it shouldn't be needed, but just in case there is a [work in progress page for virtual-dom documentation](http://hackersome.com/p/littleloops/virtual-dom-docs-wip) that does a good job describing the internals.
+Odojs uses the excellent [virtual-dom](https://github.com/Matt-Esch/virtual-dom) library. Documentation for some parts of virtual-dom is not available in the official repository, however there is a [work in progress page for virtual-dom documentation](http://hackersome.com/p/littleloops/virtual-dom-docs-wip) that does a good job describing the internals.
