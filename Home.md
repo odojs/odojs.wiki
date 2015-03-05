@@ -1,6 +1,4 @@
-# Odojs
-
-Quick API links
+- [API](api)
 - [Component](component)
 - [Widget](widget)
 - [Hook](hook)
