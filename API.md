@@ -11,6 +11,7 @@ var hook = odojs.hook;
 var dom = odojs.dom;
 var svg = odojs.svg;
 var partial = odojs.partial;
+var compose = odojs.compose;
 ```
 
 # Example
