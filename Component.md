@@ -1,5 +1,13 @@
 Create a component by passing a specification to the component method. This specification should have a `render` method that takes state and returns virtual dom nodes.
 
+```js
+var Input = component({
+  render: function(state) {
+    return dom('input', { attributes: { type: 'text', value: state } });
+  }
+});
+```
+
 ### vdom = ComponentSpec.render(state)
 Input state and return virtual dom. Other Components can be called and passed unique values or portions of state.
 
