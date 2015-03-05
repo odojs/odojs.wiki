@@ -1,0 +1,36 @@
+# Example
+
+Hello world.
+
+```js
+var odojs = require('odojs');
+var component = odojs.component;
+var dom = odojs.dom;
+
+var App = component({
+  render: function(state) {
+    return dom('span', ['Hello ' + state]);
+  }
+});
+
+var scene = App.mount(document.body, 'World!');
+re
+setTimeout(function () {
+  scene.update('New Zealand!');
+}, 2000)
+```
+
+# API
+
+Documentation for some parts of virtual-dom is not available, with this library it shouldn't be needed, but just in case there is a [work in progress page for virtual-dom documentation](http://hackersome.com/p/littleloops/virtual-dom-docs-wip) that does a good job describing the internals.
+
+Multiple sections of odojs are available off the root require.
+```js
+var odojs = require('odojs');
+var component = odojs.component;
+var widget = odojs.widget;
+var hook = odojs.hook;
+var dom = odojs.dom;
+var svg = odojs.svg;
+var partial = odojs.partial;
+```
