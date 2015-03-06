@@ -45,19 +45,19 @@ var App = component({
 var scene = App.mount(document.body, { lat: 51, lng: 0, zoom: 8 });
 ```
 
-### vdom Widget(state)
+### vdom Widget(state, params)
 Renders a representation of the widget in virtual dom. Normally only used within a Component.
 
-### vdom or dom = WidgetSpec.render(state)
+### vdom or dom = WidgetSpec.render(state, params)
 The same as Component, this method is passed state and expected to return either a browser dom element or virtual dom element. This is the only required method.
 
-### WidgetSpec.afterMount(el, state)
+### WidgetSpec.afterMount(el, state, params)
 Called after the element returned by `render` has been appended to the browser dom. This is the place to pass the element to other Javascript libraries, or attach manual event handlers.
 
-### vdom or dom = WidgetSpec.update(el, state)
+### vdom or dom = WidgetSpec.update(el, state, params)
 Called during update. All properties on the old widget have been copied across and are available. A browser dom element or virtual dom element can be returned from this method to replace the existing dom element. Return null or `el` for no change.
 
-### WidgetSpec.onUpdate(el, state)
+### WidgetSpec.onUpdate(el, state, params)
 Called during update after `update` if it exists. All properties on the old widget have been copied across and are available and `el` will reflect any updates from `update`
 
 ### WidgetSpec.beforeUnmount(el)
