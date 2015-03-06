@@ -14,18 +14,18 @@ var Pane2 = component({ render: function(state) {
 }});
 
 var Wizard = hook({
-  enter: function(item, state, options) {
+  enter: function(item, state, params) {
     // default behaviour
     item.mount();
   },
-  transition: function(item1, item2, state, options) {
-    if (options === 'forward') {
+  transition: function(item1, item2, state, params) {
+    if (params === 'forward') {
       animation.slideOutLeft(item1.target, function() {
         item1.unmount();
         animation.slideInRight(item2.target);
         item2.mount();
       });
-    } else if (options === 'back') {
+    } else if (params === 'back') {
       animation.slideOutRight(item1.target, function() {
         item1.unmount();
         animation.slideInLeft(item2.target);
@@ -37,7 +37,7 @@ var Wizard = hook({
       item2.mount();
     }
   },
-  exit: function(item, state, options) {
+  exit: function(item, state, params) {
     // default behaviour
     item.unmount();
   }
@@ -64,25 +64,25 @@ setTimeout((function() {
 }), 3000);
 ```
 
-### vdom Hook(component, state, options)
+### vdom Hook(component, state, params)
 Renders a representation of the hook in virtual dom. Normally only used within a Component.
 ```js
 Wizard(Pane1, { name: 'Bob' }, 'forward);
 ```
 
-### HookSpec.enter(item, state, options)
+### HookSpec.enter(item, state, params)
 Called when the hook is rendered for the first time, or if a component has been newly passed in. `item.target` is the raw dom element. `item.mount()` should be called at some point to complete adding the element into the dom.
 ```js
 // slide up into the page using the velocity animation library
-enter: function (item, state, options) {
+enter: function (item, state, params) {
   item.target.style.display = 'none';
   velocity(item.target, { translateY: [0, '2000px'] }, { display: 'auto' });
   item.mount();
 }
 ```
 
-### HookSpec.transition(item1, item2, state, options)
+### HookSpec.transition(item1, item2, state, params)
 Called when the component is different. `item1.target` and `item2.target` are the raw dom elements. `item1.unmount()` and `item2.mount()` should both be called at some point to complete the transition.
 
-### HookSpec.exit(item, state, options)
+### HookSpec.exit(item, state, params)
 Called when a component is set to null and when the hook is unmounted. When the hook is unmounted there is no time to animate as the dom element is removed immediately. `item.target` is the raw dom element. `item.unmount()` should be called at some point.
