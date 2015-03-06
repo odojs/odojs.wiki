@@ -194,18 +194,18 @@ var Pane2 = component({ render: function(state) {
 }});
 
 var Wizard = hook({
-  enter: function(item, state, options) {
+  enter: function(item, state, params) {
     // default behaviour
     item.mount();
   },
-  transition: function(item1, item2, state, options) {
-    if (options === 'forward') {
+  transition: function(item1, item2, state, params) {
+    if (params === 'forward') {
       animation.slideOutLeft(item1.target, function() {
         item1.unmount();
         animation.slideInRight(item2.target);
         item2.mount();
       });
-    } else if (options === 'back') {
+    } else if (params === 'back') {
       animation.slideOutRight(item1.target, function() {
         item1.unmount();
         animation.slideInLeft(item2.target);
@@ -217,7 +217,7 @@ var Wizard = hook({
       item2.mount();
     }
   },
-  exit: function(item, state, options) {
+  exit: function(item, state, params) {
     // default behaviour
     item.unmount();
   }
