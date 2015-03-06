@@ -8,10 +8,10 @@ var Input = component({
 });
 ```
 
-### vdom = ComponentSpec.render(state)
-Input state and return virtual dom. Other Components can be called and passed unique values or portions of state.
+### vdom = ComponentSpec.render(state, params)
+Input state and parameters and return virtual dom. Other Components can be called and passed unique values or portions of state and params.
 
-### vdom = Component(state)
+### vdom = Component(state, params)
 Renders a portion of virtual dom. Normally only used within a Component. In this example we're using the `Input` component multiple times within our `App` component, passing each instance different state.
 ```js
 var Input = component({
@@ -31,13 +31,13 @@ var App = component({
 scene = App.mount(document.body, { name: 'Bob', age: '43' });
 ```
 
-### scene = Component.mount(dom, state)
+### scene = Component.mount(dom, state, params)
 Mounts a Component into the browser's dom. Returns a scene object used to update or remove.
 ```js
 scene = App.mount(document.body, { name: 'Bob', age: '43' });
 ```
 
-### scene.update(state)
+### scene.update(state, params)
 Renders the Component with new state. The Component is rendered into a virtual dom tree, diffed against the last virtual dom tree and a patch is constructed which is applied to the browser dom.
 ```js
 scene.update({ name: 'Sue', age: '33' });
@@ -49,7 +49,7 @@ Applies an empty patch, unmounting all Widgets and removing all Components from 
 scene.unmount()
 ```
 
-### string = Component.stringify(state)
+### string = Component.stringify(state, params)
 Renders the Component as a string. Widgets and hooks return empty string. Can be used in Node.js on the server.
 ```js
 var Test = component({
