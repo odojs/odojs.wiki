@@ -2,6 +2,7 @@
 - [Edit button](#edit-button)
 - [Leaflet Widget](#leaflet-widget)
 - [Animated wizard](#animated-wizard)
+- [Chat List](#chat-list)
 
 # Hello world
 ```js
@@ -242,4 +243,47 @@ setTimeout((function() {
     state: { name: 'Bob' }
   });
 }), 3000);
+```
+
+# Chat List
+
+```js
+var hub = require('odo-hub');
+var odojs = require('odojs');
+var component = odojs.component;
+var dom = odojs.dom;
+
+var App = component({
+  render: function(state, params) {
+    var message = '';
+    var input = function(e) {
+      message = e.target.value;
+    };
+    var submit = function(e) {
+      hub.emit('new {message}', { message: message });
+      e.preventDefault();
+    };
+    return dom('div', [
+      dom('ul',
+        state.messages.map(function(m) { return dom('li', m); })
+      ),
+      dom('form', { onsubmit: submit }, [
+        dom('input', { oninput: input, value: message,
+          attributes: { type: 'text' }
+        }),
+        dom('button', { onclick: submit }, 'Send')
+      ])
+    ]);
+  }
+});
+
+var state = { messages: [] };
+var body = document.querySelector('body');
+var scene = App.mount(body, state);
+
+hub.every('new {message}', function(p, cb) {
+  state.messages.push(p.message);
+  scene.update(state);
+  cb();
+});
 ```
