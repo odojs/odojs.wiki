@@ -1,5 +1,7 @@
 # Odo.js Documentation
 
+Check out the [getting started guide / handbook](https://github.com/odojs/odojs-handbook).
+
 Odo.js is uni-directional which means any state changes need to be passed to a scene object. [Components](component) are expected to be purely functional, have no side effects and save no state. For this reason it's highly suggested to use another pattern or library for data changes. Using [odo-hub](https://github.com/odojs/odo-hub) for publish subscribe and [injectinto](https://github.com/odojs/injectinto) for dependency injection are good building blocks. [Odo Relay](https://github.com/odojs/odo-relay) is custom made to support OdoQL queries in Odo.js.
 
 [Widgets](widget) and [Hooks](hook) are exceptions to the uni-directional data flow.
