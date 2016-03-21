@@ -1,3 +1,5 @@
+# Widget
+
 A widget is responsible for creating and updating own dom elements. It has events for different situations in the dom update cycle. All methods have access to a stateful `this`.
 
 Widgets are perfect for integrating existing Javascript libraries into an odojs project.
