@@ -1,3 +1,5 @@
+# Examples
+
 - [Hello world](#hello-world)
 - [Edit button](#edit-button)
 - [Leaflet Widget](#leaflet-widget)
