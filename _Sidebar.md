@@ -1,4 +1,4 @@
-- [API](home)
+- [Index](index)
 - [Component](component)
 - [Widget](widget)
 - [Hook](hook)
