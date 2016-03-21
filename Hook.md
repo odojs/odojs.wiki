@@ -1,3 +1,5 @@
+# Hook
+
 A hook wraps another component and provides three callbacks to control how the dom changes. `enter` is called when the component is mounted, `exit` is called when it is unmounted and `transition` is called when the component is changed. All callbacks are optional.
 
 Hooks are perfect for animating component changes.
