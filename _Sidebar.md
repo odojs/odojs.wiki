@@ -1,4 +1,4 @@
-- [Index](index)
+- [Odo.js Documentation](home)
 - [Component](component)
 - [Widget](widget)
 - [Hook](hook)
