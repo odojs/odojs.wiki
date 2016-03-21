@@ -1,3 +1,5 @@
+# Compose
+
 `compose` allows direct mounting and unmounting of virtual dom elements and updating the tree.
 
 ```js
