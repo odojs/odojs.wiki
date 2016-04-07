@@ -3,7 +3,7 @@
 Odo.js is a large collection of tiny modules that can be used together to build web applications.
 
 - [Example](#example)
-- [How does Odo.js fit in?](#how-does-odojs-fit-in)
+- [How does Odo.js fit in?](#how-does-odo-js-fit-in)
 - [Overview](#overview)
 - [Virtual Dom](#virtual-dom)
 
